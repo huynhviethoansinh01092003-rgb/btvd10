@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Display Property</title>
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            margin: 20px;
+        }
+
+        /* --- PHẦN 1: LAYOUT NGANG (TOP) --- */
+        .section-top h2 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .box-inline {
+            /* Mấu chốt: inline-block giúp các thẻ P nằm trên cùng 1 hàng */
+            display: inline-block;
+            width: 150px;
+            height: 150px;
+            color: white;
+            font-size: 14px;
+            padding: 5px;
+            box-sizing: border-box; /* Để padding không làm vỡ kích thước */
+            vertical-align: top;
+            margin-right: -4px; /* Fix lỗi khoảng trắng nhỏ giữa các thẻ inline-block */
+            border-right: 2px solid white; /* Tạo vạch trắng ngăn cách */
+        }
+        
+        /* Loại bỏ border của hộp cuối cùng */
+        .box-inline:last-child {
+            border-right: none;
+        }
+
+        /* --- PHẦN 2: LAYOUT DỌC (BOTTOM) --- */
+        .section-bottom {
+            margin-top: 50px; /* Cách phần trên ra */
+        }
+
+        .section-bottom h1 {
+            font-size: 40px; /* Chữ to hơn hẳn */
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .box-block {
+            /* Mấu chốt: display: block (mặc định của thẻ p/div) làm nó xuống dòng */
+            display: block;
+            width: 300px;
+            height: 300px;
+            color: white;
+            font-size: 24px; /* Chữ to hơn */
+            padding: 10px;
+            box-sizing: border-box;
+            margin-bottom: 20px; /* Khoảng cách giữa các hộp */
+        }
+
+        /* --- MÀU SẮC CHUNG --- */
+        .red { background-color: red; }
+        .green { background-color: green; }
+        .blue { background-color: blue; }
+
+        /* Reset margin mặc định của thẻ p */
+        p { margin: 0; }
+
+    </style>
+</head>
+<body>
+
+    <!-- PHẦN 1: HÀNG NGANG (Giống ảnh trên) -->
+    <div class="section-top">
+        <h2>CSS Display Property</h2>
+        <div>
+            <p class="box-inline red">Red Paragraph</p>
+            <p class="box-inline green">Green Paragraph</p>
+            <p class="box-inline blue">Blue Paragraph</p>
+        </div>
+    </div>
+
+    <!-- PHẦN 2: HÀNG DỌC (Giống ảnh dưới) -->
+    <div class="section-bottom">
+        <h1>CSS Display Property</h1>
+        <div>
+            <p class="box-block red">Red Paragraph</p>
+            <p class="box-block green">Green Paragraph</p>
+            <p class="box-block blue">Blue Paragraph</p>
+        </div>
+    </div>
+
+</body>
+</html>
